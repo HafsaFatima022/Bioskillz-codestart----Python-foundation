@@ -40,32 +40,32 @@
 #     nums.append(5)
 #     print(nums)
 #     My prediction: 
-         [3, 1, 2, 5]
+#        [3, 1, 2, 5]
 #
 # 2)  print([10, 20, 30, 40][1:3])
 #     My prediction: 
-          [20, 30]
+#          [20, 30]
 #
 # 3)  a = [1, 2]
 #     b = a
 #     b.append(3)
 #     print(a)
 #     My prediction: 
-         [1, 2, 3]  # b and a are points to the same memory address
+#         [1, 2, 3]  # b and a are points to the same memory address
 #
 # 4)  x = [5, 2, 8]
 #     print(x.sort())
 #     My prediction:
-            None  # sort() changes the list but returns None
+#            None  # sort() changes the list but returns None
 #
 # 5)  t = (5,)
 #     print(type(t))
 #     My prediction: 
-          <class 'tuple'>
+#          <class 'tuple'>
 #
 # 6)  print(len([[1, 2], [3, 4]]))
 #     My prediction:
-                 2
+#                 2
 # ------------------------------------------------------------
 # Exercise 2: Find and fix 4 bugs
 # ------------------------------------------------------------
@@ -131,7 +131,7 @@ while True:
     if choice == "1":
         task = input("Task: ")
         tasks.append(task)
-        print("Task added ")
+        print("Task added")
 
     elif choice == "2":
         task = input("Enter task to remove: ")
@@ -316,4 +316,4 @@ for i in range(0, len(dna) - 2, 3):     # step by 3; stops before an incomplete 
 print(codons)
 print(len(codons), "codons")
 #===========================================================
-#===========================================================
+
