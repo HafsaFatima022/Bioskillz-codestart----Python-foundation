@@ -51,7 +51,7 @@
 #     b.append(3)
 #     print(a)
 #     My prediction: 
-         [1, 2, 3]  # b and a are points to same memory address
+         [1, 2, 3]  # b and a are points to the same memory address
 #
 # 4)  x = [5, 2, 8]
 #     print(x.sort())
@@ -66,29 +66,6 @@
 # 6)  print(len([[1, 2], [3, 4]]))
 #     My prediction:
                  2
-#===========================================================
-# Your code goes here:
-#===========================================================
-nums = [3, 1, 2]
-nums.append(5)
-print(nums)                         # 1
-
-print([10, 20, 30, 40][1:3])        # 2
-
-a = [1, 2]
-b = a
-b.append(3)
-print(a)                            # 3
-
-x = [5, 2, 8]
-print(x.sort())                     # 4
-
-t = (5,)
-print(type(t))                      # 5
-
-print(len([[1, 2], [3, 4]]))        # 6
-#===========================================================
-#===========================================================
 # ------------------------------------------------------------
 # Exercise 2: Find and fix 4 bugs
 # ------------------------------------------------------------
@@ -237,38 +214,18 @@ print("Smallest:", min(numbers))
 # 3)  y = [1, 2, 2, 3]
 #     y.remove(2)
 #     print(y)
-#     My prediction: [1, 2, 3]  (remove() deletes only the first 2)
+#     My prediction: [1, 2, 3]  # remove() deletes only the first 2 
 #
 # 4)  print(sorted([3, 1, 2], reverse=True))
-#     My prediction: [3, 2, 1]
+#     My prediction: [3, 2, 1]     # reverse=True so sorts the list in descending order.
 #
 # 5)  a, b, c = (1, 2, 3)
 #     print(b)
-#     My prediction: 2
+#     My prediction: 2           # because the value of a variable is 1 , b = 2 and c = 3 so print(b) the value of b print
 #
 # 6)  print(" ".join(["Code", "Start"]))
-#     My prediction: Code Start
-#===========================================================
-# Your code goes here:
-#===========================================================
-print([1, 2, 3] * 2)                # 1
+#     My prediction: Code Start     # join() function combines the strings using a space separator.
 
-x = [4, 7, 1]
-x.insert(1, 9)
-print(x)                            # 2
-
-y = [1, 2, 2, 3]
-y.remove(2)
-print(y)                            # 3
-
-print(sorted([3, 1, 2], reverse=True))  # 4
-
-a, b, c = (1, 2, 3)
-print(b)                            # 5
-
-print(" ".join(["Code", "Start"]))  # 6
-#===========================================================
-#===========================================================
 # ------------------------------------------------------------
 # Task 3: Find and fix the bugs
 # ------------------------------------------------------------
@@ -317,13 +274,13 @@ print("Total:", len(names))         # Bug 4: missing closing parenthesis
 # Your code goes here:
 #===========================================================
 numbers = [3, 7, 3, 9, 7, 1, 3]
-unique = []
+new_list = []
 
-for n in numbers:
-    if n not in unique:
-        unique.append(n)
+for num in numbers:
+    if num not in new_list:
+        new_list.append(num)
 
-print(unique)
+print(new_list)
 #===========================================================
 #===========================================================
 # ------------------------------------------------------------
