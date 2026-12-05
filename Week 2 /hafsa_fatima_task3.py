@@ -40,7 +40,7 @@
 # 1)  for i in range(3):
 #         print("Hi", i)
 #     My prediction:  
-           Hi 0
+#          Hi 0
 #          Hi 1
 #          Hi 2
 #
@@ -49,12 +49,12 @@
 #         x += i * 2
 #     print(x)
 #     My prediction: 
-            12
+#            12
 #
 # 3)  for i in range(3, 0, -1):
 #         print(i, end="")
 #     My prediction: 
-               321
+#               321
 #
 # 4)  for ch in "code":
 #         if ch == "d": break
@@ -65,12 +65,12 @@
 #         if i % 3 == 0: continue
 #         print(i, end=" ")
 #     My prediction: 
-          1 2 4 5
+ #         1 2 4 5
 #
 # 6)  for i in range(2, 10, 3):
 #         print(i, end=" ")
 #     My prediction:
-           2 5 8 
+#           2 5 8 
 #===========================================================
 # Your code goes here:
 #===========================================================
@@ -153,21 +153,21 @@ print("Sum of 1 to 5:", total)
 #===========================================================
 # Your code goes here:
 #===========================================================
-import random 
-secret = rn.randint(1, 10) # picks a random numer for each run
+import random
+secret = random.randint(1, 10)
 
 tries = 0
 
 while True:
-     guess = input("Guess the number(1-10): ")
-     tries += 1 # count each guess
+    guess = int(input("Guess the number (1-10): "))
+    tries += 1
 
     if guess > secret:
         print("Too high")
     elif guess < secret:
         print("Too low")
     else:
-        print(f"Correct! you took {tries} tries")
+        print(f"Correct! You took {tries} tries")
         break
 #===========================================================
 
