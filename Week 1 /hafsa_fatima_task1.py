@@ -47,8 +47,7 @@ print(7//2) #output --> 3 ,  the // operator removes the fractional part and giv
 
 print("7" + "2") # output --> 72, concatenates them both because both of them are between "" (strings) 
 
-print(type(7.0)) # output --> float, becz Python identifies 7.0 as a floating-point number because it contains a decimal point and
- type() function provides the type of the value
+print(type(7.0)) # output --> float, becz Python identifies 7.0 as a floating-point number because it contains a decimal point and type() function provides the type of the value
 
 print(2 + 3 * 4 ** 2) # output --> 50, exponentiation is performed first and then followed by  BDMAS rule
 
@@ -138,13 +137,13 @@ print(is_Student, type(is_Student))
 
 # Your code here
 
-Celcius = float(input("Enter temperature in celcius: "))
+celsius = float(input("Enter temperature in Celsius: "))
 
-fahrenhit = (Celcius * 9 / 5) + 32
-kelvin = celcius + 273.15
+fahrenheit = (celsius * 9 / 5) + 32
+kelvin = celsius + 273.15
 
-print("Temperature in Fahrenheit : ", fahrenheit)
-print("Temperature in kelvin: ", kelvin)
+print("Temperature in Fahrenheit:", fahrenheit)
+print("Temperature in Kelvin:", kelvin)
 
 # --------------------------------------------------------------
 # Task 3: Simple Calculator (Arithmetic Operators)
