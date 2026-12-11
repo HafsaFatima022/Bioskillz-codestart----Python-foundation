@@ -122,46 +122,25 @@ print(seen)
 #===========================================================
 # Your code goes here:
 #===========================================================
-sentences = input("Sentence: ").strip()
-sentences = sentences.lower()
-words = sentences.split(" ")
 
-dictionary = {}
+sentence = input("Enter a sentence: ")
+words = sentence.lower().split()
+
+word_count = {}
 
 for word in words:
+    word_count[word] = word_count.get(word, 0) + 1
 
-    # dictionary[word] = : get the word as key for the dict. Also if 'word' didn't exist, this creates it. If it did, it updates it.
-    # dictionary.get(word, 0): checks the dictionary for the word (key). If found, it returns the current count (value). If NOT found, it returns 0 (value)
-    # +1: takes whatever number the .get() just returned and adds 1 to it. Every time the loop sees this word, it adds a tally mark. it counts the numer of times that key appeared
-  
-    dictionary[word] = dictionary.get(word, 0) + 1
+for word, count in word_count.items():
+    print(word + ":", count)
 
-for key, value in dictionary.items():
-    print(f"{key}: {value}")
+unique_words = set(words)
+print("Unique words:", len(unique_words))
 
-# convert list to set, to find the unique values cuz set take repeatative values on the 1st time only
-uniqueWords = set(words)
-print(f"Unique Word Count: {len(uniqueWords)}")
+# Bonus: Most common word
+most_common = max(word_count, key=word_count.get)
+print("Most common word:", most_common)
 
-
-# assume this is what our dict looks like --> dictionary = {"the": 2, "cat": 1, "and": 1, "hat": 1}
-# The keys are the words. The values are the counts.
-# We can use the max(dict, key=dict.get) method to find the highest value in the dict to get the most common word, cuz 
-# the word that appears the most often is exactly the one with the highest count number (value)
-
-commonWords = max(dictionary, key=dictionary.get)
-commonWordValue =  dictionary[commonWords]
-print(f"Most common word: {commonWords} --> {commonWordValue} times")
-
-# I noticed something that if 2 words have same no. count (value) then the "1st come, 1st serve" rule is followed
-# lets make something that gives all the words that are most common not just once.
-
-highestValue = max(dictionary.values()) # gets the highest value from the values
-for key, value in dictionary.items():
-
-    if value == highestValue:
-        print(f"{key} --> {value} times")
-#===========================================================
 #===========================================================
 # ############################################################
 #  PART B: TASKS
@@ -185,82 +164,32 @@ for key, value in dictionary.items():
 # Your code goes here:
 #===========================================================
 students = {
-    "Ali": 77,
-    "Adeel": 88,
-    "Sameer": 66
+    "Sara": 90,
+    "Ali": 75,
+    "Hafsa": 85,
+    "Ahmed": 70,
+    "Zara": 80
 }
 
-while True:
+# Add 6th student
+students["Ayesha"] = 95
 
-    print("\n=== Student Dictionary ===")
-    print(f"1. add a student\n2. remove a student\n3. update student marks\n4. show all\n5. show class average\n6. show topper\n7. Quit")
-    choice = input("Enter your choice: ")
+# Update one student's marks
+students["Ali"] = 88
 
+# Delete one student
+del students["Ahmed"]
 
-    if choice == "1":
+# Print every student and marks
+for name, marks in students.items():
+    print(name, ":", marks)
 
-        studentName = input("Enter student name: ")
-        studentMarks = int(input("Enter student marks: "))
+# Find topper and average
+topper = max(students, key=students.get)
+average = sum(students.values()) / len(students)
 
-        students[studentName] = studentMarks
-        print(f"Added {studentName}! to the list.")
-
-
-    elif choice == "2":
-
-        name = input("Enter student name: ")
-
-        if name in students:
-            del students[name]
-            print(f"{name} has been deleted!")
-        else:
-            print("Student doesnt exits in the dictionary.")
-            
-
-    elif choice == "3":
-
-        name = input("Enter the name you want to update: ")
-
-        if name in students:
-            marks = int(input("Enter updated marks: "))
-            students[name] = marks
-            print(f"{name} has been updated!")
-        else:
-            print("Student doesnt exits in the dictionary.", end="\n")
-
-
-    elif choice == "4":
-
-        if len(students.items()) != 0:
-            print("\n===== Student Data =====")
-
-            for name, marks in students.items():
-                print(f"{name}: {marks}")
-        else:
-            print("No data found. The records is empty")
-
-
-    elif choice == "5":
-
-        if len(students.items()) != 0:
-            average = sum(students.values())/len(students)
-            print(f"Average: {average}")
-        else:
-            print("No data found. To calculate average.")
-
-    elif choice == "6":
-
-        if len(students.items()) != 0:
-            topperName = max(students, key=students.get)
-            topperMarks = students[topperName]
-            print(f"Topper: {topperName}: {topperMarks}")
-        else:
-            print("Student doesnt exits in the dictionary.")
-
-    else:
-        print("Bye!")
-        break
-#===========================================================
+print("Topper:", topper, "(", students[topper], ")")
+print("Average:", average)
 #===========================================================
 # ------------------------------------------------------------
 # Task 2: Predict the output
@@ -365,65 +294,58 @@ print(uniqueList[0])       # we either print the whole set ot convert it to list
 # Your code goes here:
 #===========================================================
 
-phoneBook = {}
+contacts = {}
 
 while True:
+    print("\n1) Add  2) Search  3) Delete  4) Show  5) Quit")
 
-    print("1) Add  2) Search  3) Delete  4) Show  5) Quit")
-    choose = input("Choose: ")
+    choice = input("Choose: ")
 
-    if choose == "1":
-
+    # 1. Add contact
+    if choice == "1":
         name = input("Name: ")
-        number = int(input("Number: "))
+        number = input("Number: ")
 
-        phoneBook[name] = number
-        print(f"{name} Added to the Phone Book!")
+        contacts[name] = number
+        print("Contact added successfully!")
 
+    # 2. Search contact
+    elif choice == "2":
+        name = input("Name: ")
 
-    elif choose == "2":
+        number = contacts.get(name)
 
-        name = input("Name to search: ")
-
-        search = phoneBook.get(name, "Not found!")
-        print(f"{name}: {search}")
-
-        # for key, value in phoneBook.items():
-        #     if key == name:
-        #         print(f"{name}: {value}")
-        #     else:
-        #         print("Not found!")
-
-
-    elif choose == "3":
-
-        name = input("Enter the name you want to delete: ")
-
-        for key in list(phoneBook.keys()): # was facing a runtime error with --> for key in phoneBook:
-            if key == name:
-                del phoneBook[key]
-                print(f"{key} has been deleted!")
-                break
-        else:                                       # this else is with for loop, not with the if statement
-                print("Not found, cannot delete.")
-
-
-    elif choose == "4":
-
-        if len(phoneBook) != 0:
-            
-            count = 1
-            for key, value in phoneBook.items():
-                print(f"{count}. {key}: {value}")
-                count +=1
+        if number:
+            print("Number:", number)
         else:
-                print("the Phone Book is empty!")
+            print("Not found")
 
-    elif choose == "5":
-        print("Bye!")
+    # 3. Delete contact
+    elif choice == "3":
+        name = input("Name: ")
+
+        if name in contacts:
+            del contacts[name]
+            print("Contact deleted successfully!")
+        else:
+            print("Contact not found!")
+
+    # 4. Show all contacts
+    elif choice == "4":
+        if contacts:
+            for name, number in contacts.items():
+                print(name, ":", number)
+        else:
+            print("No contacts saved!")
+
+    # 5. Quit
+    elif choice == "5":
+        print("Goodbye!")
         break
-else:
-    print("Please enter number between (1-5).")
+
+    else:
+        print("Invalid choice! Please try again.")
+
 #===========================================================
 #===========================================================
 # ------------------------------------------------------------
@@ -447,27 +369,25 @@ else:
 #     Describe it in a comment first.
 #
 #===========================================================
-# Your code goes here: (Option: B)
+# Your code goes here: (option A)
 #===========================================================
-# Both data lists are generated with AI.
-# Data: Species found at Site 1
-site1 = [
-    "Red Fox", 
-    "Gray Wolf", 
-    "White-tailed Deer", 
-    "Eastern Cottontail", 
-    "Raccoon", 
-    "American Black Bear"
-]
+# Option A: DNA Base Counter
+# This program counts A, T, G and C bases in a DNA sequence.
 
-# Data: Species found at Site 2
-site2 = [
-    "Gray Wolf", 
-    "Moose", 
-    "Eastern Cottontail", 
-    "Beaver", 
-    "Raccoon", 
-    "Snowshoe Hare"
-]
-#===========================================================
+sequence = input("Enter a DNA sequence: ")
+sequence = sequence.upper()
+
+base_count = {
+    "A": 0,
+    "T": 0,
+    "G": 0,
+    "C": 0
+}
+
+for base in sequence:
+    if base in base_count:
+        base_count[base] += 1
+
+print("Base Counts:", base_count)
+
 #===========================================================
