@@ -71,7 +71,7 @@ else:
 answer = input("Again? ")
 
 if answer == "yes": #Syntax error + Python is case-sensitive. "Yes" is not the same as "yes", a logical error will rise of a capital letter is input here
-  print("Restarting...").m
+  print("Restarting...")
 
 # --------------------------------------------------------------
 # Exercise 3
@@ -79,31 +79,32 @@ if answer == "yes": #Syntax error + Python is case-sensitive. "Yes" is not the s
 
 # Your code here
 
-stuName = input("Please Enter your name: ").strip().title() # strip function remove the leading and trailing spaces, title Uppercase the 1st letter of each word
+stuName = input("Please Enter your name: ").strip().title()
 stuMarks_str = input("Please enter your marks (0-100): ")
 
-# check whether the string has digits in it or not
-if not stuMarks_str.isdigit(): 
-  print("Error: Please input a valid value (0-100).")
+if not stuMarks_str.isdigit():
+    print("Error: Please input a valid value (0-100).")
+
 else:
-  stuMarks = int(stuMarks_str) # type casts str -> int 
-  print(f"Student name: {stuName}") # prints using fString
-  print(f"Marks (0-100): {stuMarks}")
+    stuMarks = int(stuMarks_str)
 
+    print(f"Student name: {stuName}")
+    print(f"Marks (0-100): {stuMarks}")
 
-if stuMarks > 100: # only triggers when input marks are over 100 
-  print("Marks must be (0-100)")
-elif stuMarks >= 90:
-  print(f"{stuName} scored {stuMarks}/100 -> Grade A")
-elif stuMarks >= 80:
-  print(f"{stuName} scored {stuMarks}/100 -> Grade B")
-elif stuMarks >= 70:
-  print(f"{stuName} scored {stuMarks}/100 -> Grade C")
-elif stuMarks >= 50:
-  print(f"{stuName} scored {stuMarks}/100 -> Grade D")
-else:
-  print(f"{stuName} scored {stuMarks}/100 -> Grade F")
+    if stuMarks > 100:
+        print("Marks must be between 0-100")
+    elif stuMarks >= 90:
+        print(f"{stuName} scored {stuMarks}/100 -> Grade A")
+    elif stuMarks >= 80:
+        print(f"{stuName} scored {stuMarks}/100 -> Grade B")
+    elif stuMarks >= 70:
+        print(f"{stuName} scored {stuMarks}/100 -> Grade C")
+    elif stuMarks >= 50:
+        print(f"{stuName} scored {stuMarks}/100 -> Grade D")
 
+    else:
+        print(f"{stuName} scored {stuMarks}/100 -> Grade F")
+     
 # ==============================================================
 # PART B: TASKS
 # ==============================================================
@@ -305,15 +306,13 @@ userName = input("Enter username: ").strip().lower()
 passWord = input("Enter password: ")
 
 if userName == "codestart":
-
-  if passWord == "python123": # nested if-else
-    print("Login successful. Welcome to CodeStart!")
-  else:
-    print("Incorrect password. Please try again")
+    if passWord == "python123":
+        print("Login successful. Welcome to CodeStart!")
+    else:
+        print("Incorrect password. Please try again.")
 
 else:
-  print("Username not found.")
-
+    print("Username not found.")
 # ==============================================================
 # Before you submit, check that:
 #   [ ] Your name is written at the top of this file
