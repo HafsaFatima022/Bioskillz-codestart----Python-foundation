@@ -46,30 +46,53 @@
 # 1)  def f(x):
 #         return x * 2
 #     print(f(4))
-#     My prediction:
+#     My prediction: 8
 #
 # 2)  def g():
 #         print("Hi")
 #     r = g()
 #     print(r)
-#     My prediction:
+#     My prediction: Hi
+#                    None
 #
 # 3)  def h(a, b=10):
 #         return a + b
 #     print(h(5))
-#     My prediction:
+#     My prediction: 15
 #
 # 4)  print(round(7.456, 1))
-#     My prediction:
+#     My prediction: 7.5
 #
 # 5)  import math
 #     print(math.sqrt(49))
-#     My prediction:
+#     My prediction: 7.0
 #
 # 6)  for i, c in enumerate("ab"):
 #         print(i, c)
-#     My prediction:
+#     My prediction:  0 a , 1 b 
 
+# exercise 1 code:
+# 1 )
+def f(x):
+   return x * 2
+print(f(4))
+ # 2)
+def g():
+   print("Hi")
+r = g()
+print(r)
+# 3)
+def h(a, b=10):
+  return a + b
+print(h(5))
+# 4)
+print(round(7.456, 1))
+# 5)
+import math
+print(math.sqrt(49))
+# 6)
+for i, c in enumerate("ab"):
+  print(i, c)
 
 # ------------------------------------------------------------
 # Exercise 2: Find and fix 4 bugs
@@ -93,6 +116,16 @@
 # Write the fixed program below, and add a comment next to
 # each fix explaining the bug.
 
+def average(nums):  # bug 1:  missing colon (:)
+    total = sum(nums)
+    avg = total / len(nums)
+    return avg  # bug 2: Added return because function was returning None
+
+result = average([72, 95])  # bug 3: Passed numbers as a list
+print(f"Average: {result}")
+
+import math  # bug 4: Correct module name is math, not maths
+print(math.sqrt(16))
 
 
 # ------------------------------------------------------------
@@ -116,7 +149,28 @@
 #
 # Write your code below:
 
+def calc_bmi(weight, height):  # Calculates BMI
+    return weight / height ** 2
 
+
+def bmi_category(bmi):  # Checks BMI category
+    if bmi < 18.5:
+        return "Underweight"
+    elif bmi < 25:
+        return "Normal"
+    elif bmi < 30:
+        return "Overweight"
+    else:
+        return "Obese"
+
+
+weight = float(input("Weight (kg): "))  # Takes weight from user
+height = float(input("Height (m): "))  # Takes height from user
+
+bmi = calc_bmi(weight, height)  # Calls BMI function
+category = bmi_category(bmi)  # Calls category function
+
+print(f"BMI: {bmi:.2f} ({category})")  # Prints BMI rounded to 2 decimals
 
 # ############################################################
 #  PART B: TASKS
@@ -139,6 +193,20 @@
 #
 # Write your code below:
 
+import math  # Imports math module to use pi
+
+def circle_area(r):
+    return math.pi * r ** 2
+
+def is_even(n):
+    return n % 2 == 0
+
+def c_to_f(c):
+    return c * 9 / 5 + 32
+# Calling functions 
+print(round(circle_area(3), 2))
+print(is_even(7))
+print(c_to_f(37))
 
 
 # ------------------------------------------------------------
@@ -150,30 +218,56 @@
 # 1)  def greet(name, greeting="Hello"):
 #         return f"{greeting}, {name}!"
 #     print(greet("Sara", "Salam"))
-#     My prediction:
+#     My prediction:  Salam, Sara!
 #
 # 2)  def add(a, b):
 #         print(a + b)
 #     x = add(2, 3)
 #     print(x)
-#     My prediction:
+#     My prediction:  5
+#                     None  # add() prints but has no return, so x is None.)
 #
 # 3)  def min_max(nums):
 #         return min(nums), max(nums)
 #     print(min_max([4, 9, 1]))
-#     My prediction:
+#     My prediction:  (1, 9)
 #
 # 4)  print(divmod(17, 5))
-#     My prediction:
+#     My prediction:  (3, 2)   # 17 divided by 5 is 3, remainder 2.
 #
 # 5)  print(sorted(["kiwi", "fig", "mango"], key=len))
-#     My prediction:
+#     My prediction:  ['fig', 'kiwi', 'mango']  # Sorted by length: 3, 4, 5 letters.
 #
 # 6)  from math import ceil
 #     print(ceil(4.1))
-#     My prediction:
+#     My prediction:  5  # ceil always rounds UP to the next whole number.
 
+ #  Task 2 code :
+# 1)
+def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}!"
+print(greet("Sara", "Salam"))
 
+# 2)
+def add(a, b):
+    print(a + b)
+x = add(2, 3)
+print(x)
+
+# 3)
+def min_max(nums):
+    return min(nums), max(nums)
+print(min_max([4, 9, 1]))
+
+# 4)
+print(divmod(17, 5))
+
+# 5)
+print(sorted(["kiwi", "fig", "mango"], key=len))
+
+# 6)
+from math import ceil
+print(ceil(4.1))
 
 # ------------------------------------------------------------
 # Task 3: Find and fix the bugs
@@ -198,7 +292,19 @@
 # each fix explaining the bug.
 # Hint: write() only accepts strings.
 
+# Task 3 code 
 
+def get_total(nums):
+    total = 0
+    for n in nums:
+        total += n
+    return total                    # Bug 1: "return" was not indented, so it sat outside the function
+
+result = get_total([10, 20, 30])
+print(result)                       # Bug 2: "total" only exists inside the function; print "result" instead
+
+with open("total.txt", "w") as f:   # Bug 3: "r" is read mode; we need "w" (write) to save to the file
+    f.write(str(result))            # Bug 4: write() only accepts strings, so convert the number with str()
 
 # ------------------------------------------------------------
 # Task 4: Grade report from a CSV file
@@ -230,7 +336,43 @@
 #
 # Write your code below:
 
+import csv
 
+def get_grade(marks):
+    """Return the letter grade for a marks value."""
+    if marks >= 90:
+        return "A"
+    elif marks >= 80:
+        return "B"
+    elif marks >= 70:
+        return "C"
+    elif marks >= 50:
+        return "D"
+    else:
+        return "F"
+
+lines = []
+all_marks = []
+
+with open("marks.csv", newline="") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        name = row["name"]
+        marks = int(row["marks"])               # marks come in as strings, so convert
+        lines.append(f"{name}: {marks} - {get_grade(marks)}")
+        all_marks.append(marks)
+
+# Print every line
+for line in lines:
+    print(line)
+
+# Save all lines to report.txt
+with open("report.txt", "w") as out:
+    out.write("\n".join(lines) + "\n")
+
+# Class average
+class_average = sum(all_marks) / len(all_marks)
+print(f"Class average: {class_average}")
 
 # ------------------------------------------------------------
 # Task 5: Your field
@@ -255,3 +397,16 @@
 #     values.
 #
 # Write your code below:
+#   Option B: Dilution calculator (C1V1 = C2V2)
+
+def dilution_volume(c1, c2, v2):
+    """Calculates the stock solution volume needed for dilution."""
+    v1 = (c2 * v2) / c1  # Applies dilution formula C1V1 = C2V2
+    return v1  # Returns the required stock volume
+
+# Test 1
+result1 = dilution_volume(10, 2, 50)
+print(f"Required volume: {result1} mL")
+# Test 2
+result2 = dilution_volume(20, 5, 100)
+print(f"Required volume: {result2} mL")
