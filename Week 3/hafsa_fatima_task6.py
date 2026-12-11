@@ -3,9 +3,9 @@
 #  TASK 06: Functions & Libraries (Session 06)
 # ============================================================
 #
-#  Name            :
-#  GitHub username :
-#  Date            :
+#  Name            : Hafsa Fatima
+#  GitHub username : HafsaFatima022
+#  Date            : 11-12-26
 #
 #  ⚠ BEFORE YOU START
 #  Practise the Session 06 examples and the Week 3 Reference
