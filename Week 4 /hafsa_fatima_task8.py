@@ -120,7 +120,7 @@ ex2_error_4 = (
 #   git push -u origin main
 # Then paste your repo link here.
 
-repo_link = ""           # >>> TODO <<< e.g. ""
+repo_link = ""           # >>> TODO <<< e.g. "https://github.com/HafsaFatima022/Bioskillz-codestart----Python-foundation.git"
 
 # ############################################################
 #  PART B: TASKS
@@ -145,7 +145,7 @@ t1_files_in_repo = [
 #
 #   # BioSkillz CodeStart: Python Foundations
 #
-#   I am Adeel Hussain, a student in the BioSkillz CodeStart Python
+#   I am Hafsa Fatima, a student in the BioSkillz CodeStart Python
 #   Foundations bootcamp (Batch 01).
 #
 #   ## My tasks
@@ -154,7 +154,6 @@ t1_files_in_repo = [
 #   - Task 07: NumPy and pandas
 #   - Task 08: Git and GitHub
 #
-#   https://www.linkedin.com/in/adeel--dev/
 #
 # The FIRST line of the README is the title:
 t2_readme_title = "# BioSkillz CodeStart: Python Foundations"
@@ -187,8 +186,8 @@ __pycache__/
 # ------------------------------------------------------------
 # Replace <your-username> with your real GitHub username.
 t5_commands = """
-git clone https://github.com/AdeelHussain20255>/BioSkillz-CodeStart__Python-Foundations-Bootcamp.git
-cd BioSkillz-CodeStart__Python-Foundations-Bootcamp
+git clone https://github.com/HafsaFatima022/Bioskillz-codestart----Python-foundation.git
+cd Bioskillz-codestart---Python-foundation
 echo "Cloned and edited from a second folder." >> README.md
 git add README.md
 git commit -m "Update README from cloned copy"
