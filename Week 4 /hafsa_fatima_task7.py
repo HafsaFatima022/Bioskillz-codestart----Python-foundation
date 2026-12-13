@@ -40,20 +40,44 @@ import pandas as pd
 #    My prediction: 95  (Sara's mark)
 
 print("--- Exercise 1 (check) ---")
+# 1)
 print(np.array([1, 2, 3]) * 2)
+# 2)
 print([1, 2, 3] * 2)
+# 3)
 a = np.array([4, 8, 6])
 print(a.mean())
+# 4)
 a = np.array([5, 12, 8])
 print(a[a > 6])
+# 5)
 df = pd.read_csv("students.csv")
 print(df.shape)
+# 6)
 print(df["python"].max())
-
 
 # ------------------------------------------------------------
 # Exercise 2: Find and fix 4 bugs
 # ------------------------------------------------------------
+# This program should show the first rows, print the Python
+# average, keep group B students with 80+, and sort by marks.
+# It has 4 bugs.
+#
+#     df = pd.read_csv("students.csv")
+#     print(df.head)
+#
+#     print(df["Python"].mean())
+#
+#     top = df[df["python"] >= 80 and df["group"] == "B"]
+#     ranked = df.sort_values("python", ascending=false)
+#
+# Hint: one bug gives no error at all. It just prints
+# something strange.
+#
+# Write the fixed program below, and add a comment next to
+# each fix explaining the bug.
+
+
 print("\n--- Exercise 2 (fixed) ---")
 df = pd.read_csv("students.csv")
 print(df.head())  # Bug 1: df.head needs () - without it, it prints the method, no error
@@ -67,10 +91,27 @@ ranked = df.sort_values("python", ascending=False)
 print(top)
 print(ranked)
 
-
 # ------------------------------------------------------------
 # Exercise 3: Attendance check
 # ------------------------------------------------------------
+# Using students.csv:
+#   1. Print the average attendance, rounded to 2 decimals
+#   2. Print the students with attendance below 80
+#   3. Add a column "passed" that is True when python >= 50
+#   4. Save everything to results.csv (index=False)
+#
+# Expected output:
+#   Average attendance: 85.83
+#      name  attendance
+#   2  Omar          75
+#   4  Zain          70
+#   Saved results.csv
+#
+# Bonus: print the average attendance of each group using
+# groupby.
+#
+# Write your code below:
+
 print("\n--- Exercise 3 ---")
 df = pd.read_csv("students.csv")
 
@@ -98,7 +139,20 @@ print(df.groupby("group")["attendance"].mean())
 # ------------------------------------------------------------
 # Task 1: NumPy marks
 # ------------------------------------------------------------
-print("\n--- Task 1 ---")
+# 1. Make a NumPy array of 8 marks (any values out of 100).
+# 2. Print the mean, max and min.
+# 3. Print only the marks ABOVE the mean (use a mask).
+# 4. Count how many marks are 80 or more.
+# 5. Add 5 bonus marks to every student and print the new array.
+#
+# Example with [72, 95, 64, 88, 45, 81, 77, 90]:
+#   Mean: 76.5   Max: 95   Min: 45
+#   Above mean: [95 88 81 77 90]
+#   80 or more: 4
+#   With bonus: [ 77 100  69  93  50  86  82  95]
+#
+# Write your code below:
+
 marks = np.array([72, 95, 64, 88, 45, 81, 77, 90])
 
 print("Mean:", marks.mean(), " Max:", marks.max(), " Min:", marks.min())
@@ -129,19 +183,41 @@ print("With bonus:", marks + 5)
 #    My prediction: 2  (x = 2 and x = 3)
 
 print("\n--- Task 2 (check) ---")
+# 1)
 print(np.array([10, 20, 30]) + np.array([1, 2, 3]))
+# 2)
 a = np.array([4, 7, 9, 2])
 print(a[a % 2 == 0])
+# 3)
 print(np.arange(1, 6))
+# 4)
 small = pd.DataFrame({"x": [1, 2, 3], "y": [4, 5, 6]})
 print(small.shape)
+# 5)
 print(small["y"].sum())
+# 6)
 print(len(small[small["x"] > 1]))
 
 
 # ------------------------------------------------------------
 # Task 3: Find and fix the bugs
 # ------------------------------------------------------------
+# This program should print the table's size, print the Python
+# average, keep students with attendance above 80 AND python
+# above 60, and save them to good.csv. It has 4 bugs.
+#
+#     df = pd.read_csv("students.csv")
+#     print(df.shape())
+#
+#     avg = df["python"].mean
+#     print("Average:", avg)
+#
+#     good = df[df["attendance"] > 80 & df["python"] > 60]
+#     good.to_csv("good.csv", index=false)
+#
+# Write the fixed program below, and add a comment next to
+# each fix explaining the bug.
+
 print("\n--- Task 3 (fixed) ---")
 df = pd.read_csv("students.csv")
 print(df.shape)  # Bug 1: shape is an attribute, not a function - no ()
@@ -157,9 +233,26 @@ good.to_csv("good.csv", index=False)  # Bug 4: False needs a capital F
 # ------------------------------------------------------------
 # Task 4: Analyse students.csv
 # ------------------------------------------------------------
+# Load students.csv and answer each question with code:
+#   1. How many rows and columns? Show the first 3 rows.
+#   2. Who is the topper in python? (name and marks)
+#   3. What is the average of python and of biology?
+#   4. How many values are missing in each column?
+#   5. What is the average python mark of each group?
+#   6. Add a "grade" column using your get_grade() function
+#      from Task 06 and .apply()
+#   7. Sort by python, highest first, and save the result to
+#      class_report.xlsx (index=False)
+#
+# Some expected answers:
+#   (6, 5)
+#   Topper: Sara 95
+#   Group averages: A 60.3, B 88.0
+#
+# Write your code below:
+
 print("\n--- Task 4 ---")
 df = pd.read_csv("students.csv")
-
 
 # get_grade() from Task 06 (re-written here so this file runs on its own;
 # replace with your own version if it was different)
@@ -208,6 +301,24 @@ print("Saved class_report.xlsx")
 # ------------------------------------------------------------
 # Task 5: Your field (lab readings)
 # ------------------------------------------------------------
+# Make a small dataset from YOUR subject, with at least
+# 6 rows and 3 columns. Either:
+#   - create a CSV file in Excel or a text editor, or
+#   - build a DataFrame from a dictionary (Session 05!)
+#
+# Ideas: lab readings (sample, temperature, pH), plant growth
+# (plant, week, height), patient data (age, weight, BP),
+# sales (item, city, units).
+#
+# Then:
+#   1. Show it with head() and describe()
+#   2. Filter rows with one condition
+#   3. Sort by one column
+#   4. Use groupby (if you have a category column)
+#   5. Save your result to a CSV or Excel file
+# Add a comment above each step saying what it shows.
+#
+# Write your code below:
 print("\n--- Task 5 ---")
 lab = pd.DataFrame({
     "sample": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"],
