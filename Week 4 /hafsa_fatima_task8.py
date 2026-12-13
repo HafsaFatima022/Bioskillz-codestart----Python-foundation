@@ -120,7 +120,7 @@ ex2_error_4 = (
 #   git push -u origin main
 # Then paste your repo link here.
 
-repo_link = ""           # >>> TODO <<< e.g. "https://github.com/HafsaFatima022/Bioskillz-codestart----Python-foundation.git"
+repo_link = "https://github.com/HafsaFatima022/Bioskillz-codestart----Python-foundation.git"           # >>> TODO <<< e.g. "https://github.com/HafsaFatima022/Bioskillz-codestart----Python-foundation.git"
 
 # ############################################################
 #  PART B: TASKS
@@ -132,11 +132,15 @@ repo_link = ""           # >>> TODO <<< e.g. "https://github.com/HafsaFatima022/
 # >>> TODO <<< After pushing, copy the file names you SEE on your
 # GitHub repo page, for example "ali_raza_task_01.py".
 t1_files_in_repo = [
-    # "yourname_task_01.py",
-    # "yourname_task_02.py",
-    # ... up to task_08
+    "Week 1/hafsa_fatima_task1.py",
+    "Week 1/hafsa_fatima_task2.py",
+    "Week 2/hafsa_fatima_task3.py",
+    "Week 2/hafsa_fatima_task4.py",
+    "Week 3/hafsa_fatima_task5.py",
+    "Week 3/hafsa_fatima_task6.py",
+    "Week 4/hafsa_fatima_task7.py",
+    "Week 4/hafsa_fatima_task8.py"
 ]
-
 
 # ------------------------------------------------------------
 # Task 2: README.md
@@ -187,13 +191,12 @@ __pycache__/
 # Replace <your-username> with your real GitHub username.
 t5_commands = """
 git clone https://github.com/HafsaFatima022/Bioskillz-codestart----Python-foundation.git
-cd Bioskillz-codestart---Python-foundation
+cd Bioskillz-codestart----Python-foundation
 echo "Cloned and edited from a second folder." >> README.md
 git add README.md
 git commit -m "Update README from cloned copy"
 git push
 """
-
 
 # ------------------------------------------------------------
 # Summary: run this file to check your answers are filled in
