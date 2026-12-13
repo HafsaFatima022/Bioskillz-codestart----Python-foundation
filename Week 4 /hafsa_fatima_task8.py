@@ -120,8 +120,7 @@ ex2_error_4 = (
 #   git push -u origin main
 # Then paste your repo link here.
 
-repo_link = ""          #  e.g. "https://github.com/AdeelHussain20255/BioSkillz-CodeStart__Python-Foundations-Bootcamp"
-
+repo_link = ""           # >>> TODO <<< e.g. ""
 
 # ############################################################
 #  PART B: TASKS
