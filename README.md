@@ -13,18 +13,23 @@ My goal is to understand programming concepts, write clean code, and become a be
 codestart-tasks/
 │
 ├── week-01/
-│   ├── hafsa_task1.py
-|   ├── hafsa_task2.py
+│   ├── hafsa_fatima_task1.py
+|   ├── hafsa_fatima_task2.py
 │   └── README.md
 │
 ├── week-02/
-│   └── ...
-│
+│   └── hafsa_fatima_task3.py
+|   ├── hafsa_fatima_task4.py
+│   └── README.md
 ├── week-03/
-│   └── ...
+│   └── hafsa_fatima_task5.py
+|   ├── hafsa_fatima_task6.py
+│   └── README.md
 │
 ├── week-04/
-│   └── ...
+│   └── hafsa_fatima_task7.py
+|   ├── hafsa_fatima_task8.py
+│   └── README.md...
 │
 └── README.md
 ```
